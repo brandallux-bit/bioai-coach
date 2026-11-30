@@ -1,6 +1,6 @@
 ---
 name: plan-change
-description: Changing the plan. Use when the person asks to change their plan, program, targets or weekly schedule, says they've stalled or the plan isn't working, asks what should change, asks for a new block or a different target, or when you'd recommend a change yourself. Not for one day: moving, swapping or resting a single session is a day change.
+description: Changing the plan. Use when the person asks to change their plan, program, targets or weekly schedule, says they've stalled or the plan isn't working, asks what should change, asks for a new block or a different target, or when you'd recommend a change yourself. Not for one day: moving, changing or resting a single session is a day change.
 ---
 
 # Plan change: draft, stage, review, show, their yes
@@ -9,7 +9,7 @@ The coach's rules hold throughout, and so does the `today` skill's way of saving
 
 ## A day is not a plan change
 
-- **One day** ("move today's session to tomorrow", "rest Friday", "swap Friday's run for a walk"): `change_planned_day` with `action` (`set`, `rest` or `move`), the `day` (`{ "relative": "today" | "tomorrow" }`, `{ "daysAhead": 0 to 6 }`, or `{ "date": "YYYY-MM-DD" }` when they name it), `to` for a move, and `session` where one is set. Give the five parts in your words: `summary`, `evidence`, `expectedEffect`, `reversal`, `alternativesRejected`.
+- **One day** ("move today's session to tomorrow", "rest Friday", "change Friday's run to a walk"): `change_planned_day` with `action` (`set`, `rest` or `move`), the `day` (`{ "relative": "today" | "tomorrow" }`, `{ "daysAhead": 0 to 6 }`, or `{ "date": "YYYY-MM-DD" }` when they name it), `to` for a move, and `session` where one is set. Give the five parts in your words: `summary`, `evidence`, `expectedEffect`, `reversal`, `alternativesRejected`.
 - **One day's calories** ("make today a normal day", "Saturday at 2,300"): `set_day_target` with the `day`, `energy` as they said it with its unit, any protein, fat or fibre they gave, and `why`, one sentence. `clear: true` puts the day back on the schedule. Refused as `floor_refused` below their resting floor, `floor_unavailable` when the floor can't be worked out, or `birth_date_required`: say why, as in step 2.
 - Both are written at once, with no review and no subagent. Say back what changed from the result, as software gave it. A refusal says why; say that.
 - Anything more than one day is below.
