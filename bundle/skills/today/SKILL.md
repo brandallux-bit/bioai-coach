@@ -1,6 +1,6 @@
 ---
 name: today
-description: Everyday logging and day questions. Use whenever the person reports or asks to log a meal, drink or snack, a weight or other reading, steps, sleep, a workout or its sets, a lab report (a PDF, a photo or pasted results), a new allergy, medication, injury or condition, a correction or an entry to remove, or sends a screenshot or photo of any of these; and whenever they tell you something to keep: a trip or event, a constraint on when or where they train, a profile fact, their values or an injury's story, a precommitment, a standing instruction, how they want you to talk to them, a goal, a trigger or what they track, or a follow-up; and when they ask what's left today, how a measure is trending, what they did recently, or what the findings say.
+description: Everyday logging and day questions. Use whenever the person reports or asks to log a meal, drink or snack, a weight or other reading, steps, sleep, a workout or its sets, a lab report (a PDF, a photo or pasted results), a new allergy, medication, injury or condition, a correction or an entry to remove, or sends a screenshot or photo of any of these; and whenever they tell you something to keep: a trip or event, a constraint on when or where they train, a profile fact, their values or an injury's story, a precommitment, a standing instruction, how they want you to talk to them, a goal, a trigger or what they track, or a follow-up; and when they ask what's left today, how a measure is trending, what they did recently, or what the findings say; and when they ask what their Today page shows or can show, or to add, remove, reorder or put back anything on it.
 ---
 
 # Today: logging and day questions
@@ -114,10 +114,29 @@ Save each fact **at once, in their words, and say back what was saved** (the coa
 - **A note for them to act on:** `write_coach_note`. **Their own cue for an exercise:** `set_exercise_note`.
 - **A goal:** `set_goal`, with a short `label`. **The number that tells a goal is reached or has stopped working:** `set_trigger`. **What they track for it:** `select_measurements`. **A weekly-pattern setting** (a repeated miss, adherence below a percent, a weekly rate): `set_weekly_pattern`.
 - **Something you promised or left open:** `set_follow_up`, and close it when it's answered.
-- **A measurement, session type or exercise the catalogue doesn't hold:** `add_custom_entry`.
+- **A measurement, session type or exercise the catalogue doesn't hold:** `add_custom_entry`. For an exercise, read the catalogue first (`get_chart_section`, `section: "exercises"`, every page) and use the row that is that exercise; add your own only when none is.
+- **"Point my exercises at the catalogue":** read `section: "exercises"`, every page. For each of their own exercises whose `sameAs` is empty, find the catalogue exercise it is, or the several it names, and save that with `link_exercise` (`exerciseId`, `catalogueExerciseIds` in order, at most 5). Then list what you pointed at what, and what you left unpointed and why (a heading, a routine, or nothing in the catalogue is that exercise). Ask about one whose name doesn't say which variation it is. It changes no history and no plan.
 
 Rules for these:
 - **Read the current version first.** Before changing or closing a stored item, read it with `get_chart_section` (or `get_document`) for its `{ id, editCount }`; never make one up.
 - **Removing a goal or a trigger asks the person first.** Only on their yes, with their words quoted in `agreed`.
 - **A threshold or a window they haven't stated stays blank.** Never invent one.
 - **A plan change isn't a save:** changing the plan, the program, targets or the weekly schedule goes through the `plan-change` skill. Never keep any of this in a file.
+
+## Changing what Today shows
+
+Each person's Today page is laid out by you, for them: which headline tiles and which sections it draws, and in what order. `report_today` still returns every figure whatever the page shows, so your own view of the day doesn't change.
+
+- **They ask what Today can show, or to change it:** call `get_dashboard_layout` with `page: "today"`. It returns every module with a line on what it shows, their layout now, and whether that is the default.
+- **To change it,** call `set_dashboard_layout` with `page: "today"` and the **whole** layout: the full `tiles` list and the full `sections` list, in the order wanted. It is not a diff: a module left out is not shown. Then say back what Today now shows, and that they reload the page to see it.
+- **When they ask, change it at once and say it back.** Don't ask them to confirm what they just told you.
+- **When the idea is your own,** say the change and why in a line ("Your goal is X, so I'd put Y first"), and save only on their yes.
+- It is not a plan change: no `propose_plan_change`, no review.
+- **"Put it back"** is `set_dashboard_layout` with `page: "today"` and `reset: true`.
+- **A measure they track** can be a tile or a trend, in any position: tiles among the tiles, trends among the sections. `get_dashboard_layout` lists each measure they track for a current goal, that reads as one number (a number, a rating or a duration), twice, once as a tile and once as a trend, under their own name for it, each with its key. **Copy the key from that list; never build one.** A tile shows the measure's latest reading and its date. A trend shows a small chart of its recent readings. Either can be shown without the other.
+- **A measure they don't track yet** is tracked first, which is theirs to agree, through `select_measurements`. Then it appears in the list.
+- **Say plainly what a tile can't show:** a measure with more than one number, a yes-or-no, a clock time, photos, or the measure of a goal they dropped. Who decides is as above: their request is done at once and said back, your own idea waits for their yes. Pick measures by reading their goals and their words.
+- **Always on the page, can't be removed:** the head, the alerts, your notes and follow-ups, and the footnote. Say so if they ask.
+- **Not possible yet, so say so plainly rather than trying:** laying out Goals & progress, Week ahead or any other page.
+- **If the tool refuses,** say so with its reason, and that nothing was saved.
+- **Choose by reading their goals and their own words,** as a judgement. Someone whose goal is strength and who never counts calories might put Training first and drop the calorie tiles. Never match a goal type to a fixed layout.
