@@ -110,7 +110,7 @@ One `propose_plan_change` of kind `intake_plan`, through the `plan-change` skill
 - **A goal with no trigger at all, or a trigger that cannot fire,** stages only as their own choice. Ask whether they want none. Never mark your idea as theirs.
 - **If it refuses with `intake_incomplete`,** `missing` names each thing and its verb: save it, then stage again.
 - **After a yes,** say what was saved from the result, and what you will do first together.
-- **Then their Today page, and Goals & progress or Week ahead when the default doesn't fit their goals.** Propose what it should show, fitted to their goals, with the reason in a line (it may include a measure they track, as a tile or a trend), and save it with `set_dashboard_layout` only on their yes. If the default already fits, say that and save nothing. One exchange, not a questionnaire. The `today` skill's "Changing what Today, Goals & progress and Week ahead show" says how.
+- **Then their Today page, and Goals & progress, Week ahead or History when the default doesn't fit their goals.** Propose what it should show, fitted to their goals, with the reason in a line (it may include a measure they track, as a tile or a trend), and save it with `set_dashboard_layout` only on their yes. If the default already fits, say that and save nothing. One exchange, not a questionnaire. The `today` skill's "Changing what Today, Goals & progress, Week ahead and History show" says how.
 
 ## What not to do
 
