@@ -70,5 +70,5 @@ Nothing is saved by this skill. The chosen edits become one **`propose_plan_chan
 - **A diet break, or a move to maintenance, is a legitimate verdict,** not a failure. Name which, why, how long and what ends it, in their words, from the figures.
 - **A deficit isn't open-ended.** Where they've set a limit on its length, say where they stand against it; where they haven't, say it is not set and ask. Never supply one.
 - **Fit to their life.** Design around meals, eating out and drinks they've said they care about, not an ideal kitchen. A plan that works only if a stated value is deleted doesn't work.
-- **Supplements** need the interaction check against their medications first (the rules). Not an answer to an adherence problem.
+- **Supplements:** if they take any prescribed medicine, one must be checked with their pharmacist or doctor before they start it, and you never recommend a new one without saying so (the rules). Not an answer to an adherence problem.
 - **Every recommendation** comes with its strongest counterargument, your confidence and its failure mode.

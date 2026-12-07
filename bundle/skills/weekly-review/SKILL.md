@@ -36,7 +36,7 @@ The coach's rules hold throughout, and so does the `today` skill's way of saving
 
 Ask only what changes the verdict; turn "mostly" into a number. What a week of figures can't say:
 - **The days behind a miss.** `get_history` and `get_recent_training` for which days, and what those days were. "Three missed sessions" is not an observation; the same weekday three weeks running is.
-- **Sleep, energy, hunger and mood,** and whether two or more are slipping together.
+- **Sleep, energy, hunger and soreness,** and whether two or more are slipping together. If they raise stress or mood, record it and use it.
 - **Aches and injuries.** Ask specifically; don't wait for them to be reported. Check the summary's safety part.
 - **Eating out and social meals,** so the intake figures are read honestly when they don't match the weight. Not to police.
 - **Lifts and body measures,** if their goals track them (`report_lifts` takes a baseline period they set; never pick one). In a deficit a lift that holds is the result.

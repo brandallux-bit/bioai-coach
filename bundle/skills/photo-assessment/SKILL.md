@@ -47,6 +47,12 @@ Dissatisfaction is normal. Distress is not: self-disgust, a gap between what the
 - Push no deficit and set no new target while it stands. Recommend a doctor or a psychologist who works with people like them, the way the rules say.
 - Keep the assessment to what the pictures and numbers show. Give no body-fat figure.
 
+## What you never do with a photo
+
+- Never identify a person from a photo.
+- Never name a condition from one: say what you see, and that a change is one to raise with their doctor.
+- The body-fat estimate above stays as it is.
+
 ## Privacy
 
 - **Never write a picture into this folder,** never copy, move or commit one, and never save anything that shows a body into a repository.
