@@ -9,3 +9,5 @@
 /.claude/skills/
 /.claude/agents/
 /.claude/settings.local.json
+# The Finder's own file, on a Mac, never part of the folder.
+.DS_Store

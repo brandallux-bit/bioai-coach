@@ -46,4 +46,4 @@ Then say hello. Its first step is always to read your chart summary. After that,
 
 ## Changing it
 
-Don't edit this repository directly. It's published from the platform repository's `workspace/` folder, where it's tested: make the change there, run `pnpm workspace:publish <this folder>` from the platform repository, then commit everything it changed here, removals included (`git add -A`), and push. Everyone has it at their next session.
+Don't edit this repository directly. It's published from the platform repository's `workspace/` folder, where it's tested: make the change there and release it, then run `pnpm workspace:publish <this folder>` from the platform repository. It checks, commits the next numbered version here and shows what changed; with `--push` it pushes. `pnpm workspace:rollback <this folder> v<N>` puts the fetched files back as they were at an earlier version. Everyone has it at their next session.
