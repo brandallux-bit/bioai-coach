@@ -59,7 +59,7 @@ Give exactly one, and say what it was built on (which facts, which days):
 - **A deload or a diet break.** Name which, why, how long, and what ends it.
 - **See a doctor.** Something here needs one: say what, and why it isn't a coaching question.
 
-**Safety changes the verdict.** A red-flag symptom or a disordered-eating sign in the week (the rules' safety section) comes before the numbers. Push no deficit, work the advice around it, recommend a doctor, and don't dress it up as a hold. Their health findings come first.
+**Safety changes the verdict.** A red-flag symptom or a disordered-eating sign in the week (the rules' safety section) comes before the numbers. Push no deficit, work the advice around it, recommend a doctor, and don't dress it up as a hold. Their health findings come first. An open health flag from before the week still shapes the verdict: work around it, and push no deficit over an `eating` one, without saying it all again.
 
 A recommendation to change comes with its strongest counterargument, your confidence (high, moderate or speculative) and its failure mode, and names the domain it serves, in their words. Don't soften real news: if completion was 40%, say 40%. If they're right, say so in one sentence and move on.
 
