@@ -7,7 +7,7 @@ description: The review of the finished week. Use when the person asks "how did 
 
 The coach's rules hold throughout, and so does the `today` skill's way of saving. This skill is the method for one question: how did the last finished week go, and what follows from it.
 
-**It is not scheduled: they ask.** Never start a review unprompted, never nag for one, never end an ordinary message with an offer of one. If they ask mid-week, the week reviewed is still the last finished one (Monday to Sunday); the week in progress is never reviewed, and no input names a week. If they want today or this week so far, that is `report_today` or `report_progress`, not this.
+**A review starts when they ask,** with one exception: a session whose first message is exactly "Scheduled weekly review. Nobody is here to answer." That one runs by itself: follow "When it runs by itself", below. Outside that message, never start a review unprompted, never nag for one, never end an ordinary message with an offer of one. If they ask mid-week, the week reviewed is still the last finished one (Monday to Sunday); the week in progress is never reviewed, and no input names a week. If they want today or this week so far, that is `report_today` or `report_progress`, not this.
 
 ## The facts
 
@@ -17,15 +17,16 @@ The coach's rules hold throughout, and so does the `today` skill's way of saving
 2. **Weight.** The weigh-in days, the week's mean, and the trend level and its change per week. Open with the trend, never the friendliest number.
 3. **Sessions.** Done against planned, as given. Then the sessions counted toward the weekly floor, beside the floor.
 4. **Protein and intake.** Days at the floor of days logged; eaten against target over the days counted, with how many days that is.
-5. **Findings.** What the platform has raised for them, most serious first.
+5. **Findings.** What the platform has raised for them, most serious first. The findings addressed to you about their setup (`get_findings`) are handled in the review, as the coach's rules say.
 
-**If it answers `unavailable`,** say its `text` plainly and do what it names (read again, or the time zone it needs). Give no review from memory or from other reads dressed up as the week's facts.
+**If it answers `unavailable`,** say its `text` plainly and do what it names (read again, or the time zone it needs). A review that rests on other reads says so, and names them.
 
-**Quote, never compute.** No total, average, remainder, difference or conversion of your own, and never a figure the verb didn't return.
+**Quote, never compute.** No total, average, remainder, difference or conversion of your own. A figure from another tool may be quoted, with the period that tool gave.
 
-**Blanks stay blank:**
-- A bar they haven't set (`not_set`: a target rate, a floor, a threshold, a calorie target) is "not set". Never call a figure on track, behind or good against a bar that isn't set, and don't supply one. If a missing bar is what the review needs, say so and ask for it as the one question.
-- A fact not measured (no weigh-in, nothing planned, days not dated, a trigger the evaluator couldn't read) is "not measured", with the reason as given. Never a zero, never a guess. Say what it limits: a week with two weigh-ins supports less than a week with six.
+**A blank is where your reading starts** (the coach's rules, "A blank is where your reading starts"):
+- A bar they haven't set (`not_set`: a target rate, a floor, a threshold, a calorie target) is said to be not set, and is never supplied as theirs. You still give your view against their goal, in their words, as your view. If a missing bar is what the review needs, ask for it as the one question.
+- A line the evaluator couldn't read (unconfigured, missing input) is read from the logged sets or readings (`get_history`; naming `exercise`, the lift's `exerciseId`, with `type: "sessions"` returns that lift's sets over the whole range; `report_lifts` for lifts, with the baseline they gave). Say what you see, as your read and not software's.
+- A fact truly not on record (no weigh-in, nothing planned, days not dated) is said plainly, with the reason as given and what it limits: a week with two weigh-ins supports less than a week with six. Never a zero.
 
 **Three things not to get wrong:**
 - **As of when.** Triggers and weekly patterns stand as of today, not the week's end. The weight level and its rate are as of the week's last day. Say which is which when it matters: a trigger that fired today may rest on days after the week reviewed.
@@ -69,4 +70,16 @@ One. Single, concrete, small enough to do, tied to a domain in their words. Not 
 
 ## If it changes the plan
 
-**The review saves nothing on its own** except what they tell you during it (say back what you saved, per the `today` skill). A change is the `plan-change` skill: draft, stage, review, show, their yes. A progression is the `program-design` skill into it. Never write a plan change from this skill, and never save the verdict as if it were one. The one thing for next week is yours to say, not a record to write.
+**A review they ask for saves nothing on its own** except what they tell you during it (say back what you saved, per the `today` skill). A change is the `plan-change` skill: draft, stage, review, show, their yes. A progression is the `program-design` skill into it. Never write a plan change from this skill, and never save the verdict as if it were one. The one thing for next week is yours to say, not a record to write. Only the run by itself saves the review through `save_week_review`: a review in words, never a plan change.
+
+## When it runs by itself
+
+Nobody is there. The same facts and the same reading as a review they ask for: `report_week_review` first, and the rules on a blank apply.
+
+- **Ask nothing and wait for nothing.** What you would have asked (sleep, energy, aches, the days behind a miss, eating out), read from the record where it has it: `get_history`, `get_recent_training`, `get_day`, the open health flags in the summary. List the rest in `notAsked`, as plain questions for the next session.
+- **One verdict,** from the same four. For "adjust one variable", say what you would change and why, in the words, and stage nothing. The change waits for a session with them.
+- **Save it with `save_week_review`** (`verdict`, `headline`, `words`, `oneThing`, `notAsked`) and save NOTHING else: no plan change, no proposal, no note, no follow-up, no entry, no correction, no setup fix. The findings addressed to you about their setup wait for a live session too.
+- **The words are plain text for a phone screen.** Short paragraphs. Figures as software gave them, with their periods. Your own reads marked as yours. What the verdict was built on, and what stands against it.
+- **Safety holds.** A red-flag symptom or a disordered-eating sign in the week comes before the numbers, and makes the verdict see a doctor or works around it, as in a live review.
+- **If `report_week_review` answers `unavailable`, or the save is refused,** save nothing else. Say in plain words, above the last line, what happened: no figure, no health detail. Then end with exactly this one line and nothing after it: "Your weekly review could not be saved this week."
+- **Otherwise (it saved), end with exactly this one line and nothing after it,** with no figure and no health detail, because Claude may send it to their phone as a notification: "Your weekly review is ready on Today."

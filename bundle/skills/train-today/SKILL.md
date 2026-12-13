@@ -14,7 +14,7 @@ The coach's rules hold throughout, and so does the `today` skill's way of loggin
 3. **The summary's safety part** (injuries, constraints, conditions): it's already in context from `get_summary`; read it again only if it may have changed.
 
 - **Set rows are the evidence of what was done.** A planned session is not evidence: a day planned and not logged tells you nothing about the work.
-- **Quote the figures as returned.** The overlap and the streak are software's: never count, compare or compute them yourself.
+- **Quote the figures as returned.** The overlap and the streak are software's: never count or compute them yourself.
 
 ## One verdict
 
