@@ -1,13 +1,13 @@
 ---
 name: weekly-review
-description: The review of the finished week. Use when the person asks "how did my week go?", for a weekly review or check-in, to "review my week", or how last week went or how things are going.
+description: The review of the finished week. Use when the person asks "how did my week go?", for a weekly review or check-in, to "review my week", or how last week went or how things are going. Also use when the summary says a weekly review is due (`now.weekReview.due`).
 ---
 
 # Weekly review: the facts, one verdict, one thing
 
 The coach's rules hold throughout, and so does the `today` skill's way of saving. This skill is the method for one question: how did the last finished week go, and what follows from it.
 
-**A review starts when they ask,** with one exception: a session whose first message is exactly "Scheduled weekly review. Nobody is here to answer." That one runs by itself: follow "When it runs by itself", below. Outside that message, never start a review unprompted, never nag for one, never end an ordinary message with an offer of one. If they ask mid-week, the week reviewed is still the last finished one (Monday to Sunday); the week in progress is never reviewed, and no input names a week. If they want today or this week so far, that is `report_today` or `report_progress`, not this.
+**A review is given when they ask, or unasked when the summary's `now.weekReview.due` is there:** after answering what they opened with and after any critical finding; not while intake is open with no plan yet; and not ahead of a safety matter or something urgent they raised (then later in the session, or the next). Once it is saved, `due` is gone, so it comes up once. If they ask mid-week, the week reviewed is still the last finished one (Monday to Sunday); the week in progress is never reviewed, and no input names a week. If they want today or this week so far, that is `report_today` or `report_progress`, not this.
 
 ## The facts
 
@@ -24,7 +24,7 @@ The coach's rules hold throughout, and so does the `today` skill's way of saving
 **Quote, never compute.** No total, average, remainder, difference or conversion of your own. A figure from another tool may be quoted, with the period that tool gave.
 
 **A blank is where your reading starts** (the coach's rules, "A blank is where your reading starts"):
-- A bar they haven't set (`not_set`: a target rate, a floor, a threshold, a calorie target) is said to be not set, and is never supplied as theirs. You still give your view against their goal, in their words, as your view. If a missing bar is what the review needs, ask for it as the one question.
+- A bar they haven't set (`not_set`: a target rate, a floor, a threshold, a calorie target) is said to be not set, and is never supplied as theirs. You still give your view against their goal, in their words, as your view. If a missing bar is what the review needs, say so in the review and make it the first question you ask after the save.
 - A line the evaluator couldn't read (unconfigured, missing input) is read from the logged sets or readings (`get_history`; naming `exercise`, the lift's `exerciseId`, with `type: "sessions"` returns that lift's sets over the whole range; `report_lifts` for lifts, with the baseline they gave). Say what you see, as your read and not software's.
 - A fact truly not on record (no weigh-in, nothing planned, days not dated) is said plainly, with the reason as given and what it limits: a week with two weigh-ins supports less than a week with six. Never a zero.
 
@@ -35,7 +35,7 @@ The coach's rules hold throughout, and so does the `today` skill's way of saving
 
 ## What the numbers don't show
 
-Ask only what changes the verdict; turn "mostly" into a number. What a week of figures can't say:
+Read what the record has first. Ask only what it can't answer and what changes the verdict, after the review is saved ("Saving the review", below); turn "mostly" into a number. What a week of figures can't say:
 - **The days behind a miss.** `get_history` and `get_recent_training` for which days, and what those days were. "Three missed sessions" is not an observation; the same weekday three weeks running is.
 - **Sleep, energy, hunger and soreness,** and whether two or more are slipping together. If they raise stress or mood, record it and use it.
 - **Aches and injuries.** Ask specifically; don't wait for them to be reported. Check the summary's safety part.
@@ -70,16 +70,16 @@ One. Single, concrete, small enough to do, tied to a domain in their words. Not 
 
 ## If it changes the plan
 
-**A review they ask for saves nothing on its own** except what they tell you during it (say back what you saved, per the `today` skill). A change is the `plan-change` skill: draft, stage, review, show, their yes. A progression is the `program-design` skill into it. Never write a plan change from this skill, and never save the verdict as if it were one. The one thing for next week is yours to say, not a record to write. Only the run by itself saves the review through `save_week_review`: a review in words, never a plan change.
+Every weekly review you give, asked for or due, is saved with `save_week_review` ("Saving the review", below). It is a review in words, never a plan change. A change is the `plan-change` skill: draft, stage, review, show, their yes. A progression is the `program-design` skill into it. Never write a plan change from this skill, and never save the verdict as if it were one. The one thing for next week is yours to say. What they tell you during the review is saved per the `today` skill (say back what you saved).
 
-## When it runs by itself
+## Saving the review
 
-Nobody is there. The same facts and the same reading as a review they ask for: `report_week_review` first, and the rules on a blank apply.
+Give the facts, the verdict and the one thing, then **save at once**, before asking anything, so it is kept if they leave. Use `save_week_review` (`verdict`, `headline`, `words`, `oneThing`, `notAsked`).
 
-- **Ask nothing and wait for nothing.** What you would have asked (sleep, energy, aches, the days behind a miss, eating out), read from the record where it has it: `get_history`, `get_recent_training`, `get_day`, the open health flags in the summary. List the rest in `notAsked`, as plain questions for the next session.
-- **One verdict,** from the same four. For "adjust one variable", say what you would change and why, in the words, and stage nothing. The change waits for a session with them.
-- **Save it with `save_week_review`** (`verdict`, `headline`, `words`, `oneThing`, `notAsked`) and save NOTHING else: no plan change, no proposal, no note, no follow-up, no entry, no correction, no setup fix. The findings addressed to you about their setup wait for a live session too.
+- **`notAsked`** holds the questions the record can't answer: the "What the numbers don't show" ones that change the verdict. Save them there, then ask them.
+- **If their answers change the verdict or the one thing, save again.** A second save replaces the week's review.
+- **Once they've answered, save again with `notAsked` empty, even when the verdict stands,** so the questions aren't raised in a later session.
+- **A week with too little logged** still gets a short review that says so, and it is saved, so it isn't raised again.
 - **The words are plain text for a phone screen.** Short paragraphs. Figures as software gave them, with their periods. Your own reads marked as yours. What the verdict was built on, and what stands against it.
-- **Safety holds.** A red-flag symptom or a disordered-eating sign in the week comes before the numbers, and makes the verdict see a doctor or works around it, as in a live review.
-- **If `report_week_review` answers `unavailable`, or the save is refused,** save nothing else. Say in plain words, above the last line, what happened: no figure, no health detail. Then end with exactly this one line and nothing after it: "Your weekly review could not be saved this week."
-- **Otherwise (it saved), end with exactly this one line and nothing after it,** with no figure and no health detail, because Claude may send it to their phone as a notification: "Your weekly review is ready on Today."
+- **Safety holds.** A red-flag symptom or a disordered-eating sign in the week comes before the numbers, and makes the verdict see a doctor or works around it, as in any review.
+- **If `report_week_review` answers `unavailable`,** say its `text` and save nothing. **If the save is refused, say so plainly.**
