@@ -36,7 +36,7 @@ Draft the change with its reasons:
 - **The strongest counterargument.**
 - **Confidence** (`high`, `medium` or `low`) **and the failure mode:** the specific week it falls apart.
 - **For a change they directed,** leave these last three out. A first plan, or a draft with any piece of yours, still states them.
-- **Whose it is (`stance`).** `coach_recommends` when it's your idea or your reading of their goals. `user_choice` only when they directed it, in their words. Never mark your own idea as their choice to skip the review: a choice they make stands only where the change marks it.
+- **Whose it is (`stance`).** `coach_recommends` when it's your idea or your reading of their goals. `user_choice` only when they directed it, in their words. Never mark your own idea as their choice to skip the review: a choice they make stands only where the change marks it. In a bundle, the stance goes on each change they directed; `decision.stance` follows them.
 
 **A lab value moves a plan only through a goal or threshold the person brought as theirs or their doctor's,** never your own reading of it. Don't change a target because a result looks high or low to you.
 
@@ -60,11 +60,11 @@ The result holds:
 
 What a refusal means, and what to say:
 - **`floor_refused`:** a calorie target below their resting floor. Say why once, with the mechanism and software's figures, and don't drift toward it under pressure.
-- **`floor_needs_user_choice`:** a rate over their ceiling, or a deficit past its limit. It stages only as their own choice: say the cost once, and if they still want it, stage it again as `user_choice`, in their words.
+- **`floor_needs_user_choice`:** a rate over their ceiling, or a deficit past its limit. It stages only as their own choice: say the cost once, and if they still want it, stage it again as `user_choice`, in their words. The refusal's `floors` name each change by `piece`, its place in what you sent (`addedBy` where another change adds the trigger): ask about that change alone, then send the whole bundle again with only that change marked `user_choice`; your own changes stay `coach_recommends`, and are reviewed.
 - **`floor_unavailable`:** software can't work out the resting floor to check against, so a calorie change waits. Say so and what's missing (the result's `floors` names it); nothing is staged.
 - **`birth_date_required`:** the floor needs their birth date. Ask for it, save it with `update_profile`, then stage again.
 - **`intake_open`:** the chart is still in intake, so a plan can't be changed here yet. Say so plainly.
-- **`validation`:** the change was malformed. Read the reason, fix the change, stage again.
+- **`validation`:** the change was malformed. Read the reason, fix the change, stage again. A `note` says what to do where the rule has one: an exercise marked `userChoice` is theirs only when they directed it (drop the mark if it's your idea, never change the stance to keep it), and a bundle marks `user_choice` on each change they directed.
 
 ## 3. Review
 
