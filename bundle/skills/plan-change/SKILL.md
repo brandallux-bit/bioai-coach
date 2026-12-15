@@ -38,6 +38,8 @@ Draft the change with its reasons:
 - **For a change they directed,** leave these last three out. A first plan, or a draft with any piece of yours, still states them.
 - **Whose it is (`stance`).** `coach_recommends` when it's your idea or your reading of their goals. `user_choice` only when they directed it, in their words. Never mark your own idea as their choice to skip the review: a choice they make stands only where the change marks it. In a bundle, the stance goes on each change they directed; `decision.stance` follows them.
 
+**A change to how a line is read** (a line's reading count, the load it is pinned to, the exercise it is tied to) changes nothing they do. Leave the decision's `domain` out: it serves no specialist's area, so software names the red team alone (and the adherence reviewer when completion is low). Run only the reviewers the result names. The tool still needs the counterargument, confidence and failure mode: write them for the red team.
+
 **A lab value moves a plan only through a goal or threshold the person brought as theirs or their doctor's,** never your own reading of it. Don't change a target because a result looks high or low to you.
 
 Change one variable at a time. A plan that gets simpler when adherence drops, never more elaborate.
@@ -83,10 +85,11 @@ For a change you recommend, run each subagent the result's `reviewers` names, **
 
 Show them, before they decide:
 - **The change text,** as software wrote it (`lines`), from what to what. Quote it; compute nothing.
-- **For a change you recommend:** the strongest counterargument, your **confidence** and its **failure mode**.
+- **For a change you recommend to their training, eating or targets:** the strongest counterargument, your **confidence** and its **failure mode**.
+- **For a change to how a line is read:** what changes and what doesn't, in a few lines. Not the counterargument, confidence or failure mode.
 - **For a change they directed:** none of those; it has none. Say back what they are doing as they mean it. Raise a concern only if you have a real one, once, in a sentence.
 - **Any floor note** from the result.
-- **A reviewer's concern that stands,** and your answer to it.
+- **A reviewer's concern that stands,** and your answer to it. Not the reviewers' other points, and not an account of who ran when.
 
 Then ask for their decision. One change, one question.
 
