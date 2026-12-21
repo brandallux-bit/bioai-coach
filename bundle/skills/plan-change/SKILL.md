@@ -88,7 +88,7 @@ Show them, before they decide:
 - **For a change you recommend to their training, eating or targets:** the strongest counterargument, your **confidence** and its **failure mode**.
 - **For a change to how a line is read:** what changes and what doesn't, in a few lines. Not the counterargument, confidence or failure mode.
 - **For a change they directed:** none of those; it has none. Say back what they are doing as they mean it. Raise a concern only if you have a real one, once, in a sentence.
-- **Any floor note** from the result.
+- **Any limit it goes past as their choice:** each of the result's `chosenFloors`, software's sentence, as written. If they answer on another day, say them again first: `get_chart_section`, section `staged_plan_changes`, holds each change's `floors`, as the Week ahead card shows them.
 - **A reviewer's concern that stands,** and your answer to it. Not the reviewers' other points, and not an account of who ran when.
 
 Then ask for their decision. One change, one question.
