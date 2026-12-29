@@ -38,5 +38,6 @@ Give exactly one, and say what it was built against (which days, which overlap, 
 ## After the verdict
 
 - **An adapted or replaced session is written, not just advised:** `change_planned_day` (the `plan-change` skill says how), so Today on the dashboard shows it. Say it back from the result. "Move today's session to tomorrow" and "swap Friday's run for a walk" go the same way. A day change runs no review. Keep, with nothing to write, is advice in words.
+- **The days after today are yours too** (the rules: "The plan is theirs; the days are yours"). If today's change leaves a coming day repeating it, change that day in the same turn with `change_planned_day`, and say so.
 - **When they've trained, log what they did** with `log_session` (and `replaces` or `plannedWorkout`, as the `today` skill says), so the chart holds what happened, not what was advised.
 - **Name the domain the session serves** when it isn't obvious (the rules): which of their goals, in their words.

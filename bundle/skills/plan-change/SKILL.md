@@ -12,6 +12,7 @@ The coach's rules hold throughout, and so does the `today` skill's way of saving
 - **One day** ("move today's session to tomorrow", "rest Friday", "change Friday's run to a walk"): `change_planned_day` with `action` (`set`, `rest` or `move`), the `day` (`{ "relative": "today" | "tomorrow" }`, `{ "daysAhead": 0 to 6 }`, or `{ "date": "YYYY-MM-DD" }` when they name it), `to` for a move, and `session` where one is set. Give the five parts in your words: `summary`, `evidence`, `expectedEffect`, `reversal`, `alternativesRejected`.
 - **One day's calories** ("make today a normal day", "Saturday at 2,300"): `set_day_target` with the `day`, `energy` as they said it with its unit, any protein, fat or fibre they gave, and `why`, one sentence. `clear: true` puts the day back on the schedule. Refused as `floor_refused` below their resting floor, `floor_unavailable` when the floor can't be worked out, or `birth_date_required`: say why, as in step 2.
 - Both are written at once, with no review and no subagent. Say back what changed from the result, as software gave it. A refusal says why; say that.
+- **A day change can be your own idea.** The rules say which days are yours to change without asking ("The plan is theirs; the days are yours"). It takes no `stance` and no review: those are the plan's.
 - Anything more than one day is below.
 - **Reviews cost a share of their plan's limits.** An ordinary save or a day change runs no subagent. Don't run one for anything that isn't a plan change.
 
